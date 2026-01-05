@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Barangay Paknaan Health Center - Emergency Contact</title>
+    <link rel="stylesheet" href="User.css">
+</head>
+<body>
+    <div id="modalOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
+    <div id="modalBox" style="background:white; padding:20px; border-radius:8px; max-width:400px; width:90%; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+        <p id="modalMessage" style="margin-bottom:20px; font-size:16px;"></p>
+        <div style="display:flex; justify-content:center; gap:10px;">
+            <button id="modalConfirm" style="background-color:#1a73e8;color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">Yes</button>
+            <button id="modalCancel" style="background-color:#ccc;color:black;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">No</button>
+        </div>
+    </div>
+</div>
+    <!-- Sticky Header -->
+    <div class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-clinic-medical"></i> Paknaan Health Center</h1>
+            <div class="location">Plaridel St., Barangay Paknaan, Mandaue City, Cebu</div>
+            <div class="tagline" id="dynamicTagline">"Your Partner in Community Health and Wellness"</div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; align-items: center;">
+                    <button onclick="book()" 
+                            style="background-color: #34a853; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" 
+                            onmouseover="this.style.backgroundColor='#2e8b47'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.15)';" 
+                            onmouseout="this.style.backgroundColor='#34a853'; this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.1)';">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>Book Appointment</span>
+                    </button>
+                    <button onclick="inbox()" 
+                            id="inboxButton"
+                            style="background-color: #1a73e8; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative;" 
+                            onmouseover="this.style.backgroundColor='#0d62c9'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.15)';" 
+                            onmouseout="this.style.backgroundColor='#1a73e8'; this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.1)';">
+                        <i class="fas fa-inbox"></i>
+                        <span>Inbox</span>
+                        <span id="inboxBadge" style="display: none; position: absolute; top: -6px; right: -6px; background-color: #ea4335; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 11px; font-weight: bold; display: none; align-items: center; justify-content: center; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></span>
+                    </button>
+                    <button onclick="logout()" 
+                            style="background-color: #5f6368; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" 
+                            onmouseover="this.style.backgroundColor='#3c4043'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.15)';" 
+                            onmouseout="this.style.backgroundColor='#5f6368'; this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.1)';">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Log Out</span>
+                    </button>
+                </div>
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <div class="nav-grid">
+                    <a href="User.html" class="nav-item services">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3>Our Services</h3>
+                        <p>View all health services</p>
+                    </a>
+                    
+                    <a href="ope.html" class="nav-item hours">
+                        <i class="fas fa-clock"></i>
+                        <h3>Operating Hours</h3>
+                        <p>View schedule</p>
+                    </a>
+                    
+                    <a href="loc.html" class="nav-item location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Our Location</h3>
+                        <p>Find our health center</p>
+                    </a>
+                    
+                    <a href="emer.html" class="nav-item emergency">
+                        <i class="fas fa-ambulance"></i>
+                        <h3>Emergency Contact</h3>
+                        <p>Immediate assistance</p>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-content">
+            <div class="page-header">
+                <h2 class="page-title"><i class="fas fa-ambulance"></i> Emergency Contact</h2>
+                <p class="page-subtitle">For medical emergencies, contact information, and immediate assistance.</p>
+            </div>
+          
+            <div class="emergency-content">
+                <div class="emergency-header">
+                    <h3 style="color: var(--danger); font-size: 24px; margin-bottom: 15px;">
+                        <i class="fas fa-exclamation-triangle"></i> <span id="emergency-title">Loading...</span>
+                    </h3>
+                    <p style="color: var(--gray); font-size: 18px;" id="emergency-description">
+                        Loading...
+                    </p>
+                </div>
+                
+                <div class="emergency-number" id="emergency-number">Loading...</div>
+                <p style="color: var(--gray); font-size: 18px; margin: 20px 0 40px;" id="emergency-desc">
+                    Loading...
+                </p>
+                
+                <div class="emergency-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="emergency-warning">Loading...</span>
+                </div>
+                
+                <div class="hospitals-section">
+                    <h3>Nearest Hospitals &amp; Emergency Facilities</h3>
+                    <ul class="emergency-list" id="hospitals-list">
+                        <li>Loading...</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 50px; padding: 25px; background: #fff8e1; border-radius: 10px; border-left: 4px solid var(--accent);">
+                    <h3 style="color: #856404; margin-bottom: 15px; font-size: 20px;">
+                        <i class="fas fa-lightbulb"></i> Emergency Preparedness Tips
+                    </h3>
+                    <ul style="color: #856404; line-height: 1.8; padding-left: 20px;" id="tips-list">
+                        <li>Loading...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-header">
+                <h3><i class="fas fa-hands-helping"></i>About Us</h3>
+                <p>
+                  Health centers provide essential healthcare services to promote the well-being of individuals and the community. These services focus on the prevention, diagnosis, and basic treatment of common health conditions. Health centers serve as the first point of contact for patients seeking medical care. Common services offered by a health center include medical consultations, basic check-ups, maternal and child healthcare, immunization services, family planning, and treatment of minor illnesses. Health centers also provide health education and preventive programs to help individuals maintain a healthy lifestyle and prevent disease.
+                </p>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span id="general-inquiries">General Inquiries: (032) 123-4567</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span id="email-contact">Email: healthcenter@paknaan.gov.ph</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span id="operating-hours">Open: Mon-Fri 8AM-5PM | Sat 8AM-12PM</span>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2023 Barangay Paknaan Health Center. All rights reserved. | "Your Health, Our Priority" | Mandaue City, Cebu, Philippines
+            </div>
+        </div>
+    </div>
+    <script src="User.js"></script>
+    <script>
+        // Function to load emergency contact data from XML
+        async function loadEmergencyData() {
+            try {
+                const response = await fetch('emer.xml');
+                const xmlText = await response.text();
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                
+                // Get elements by ID
+                const emergencyTitle = document.getElementById('emergency-title');
+                const emergencyDescription = document.getElementById('emergency-description');
+                const emergencyNumber = document.getElementById('emergency-number');
+                const emergencyDesc = document.getElementById('emergency-desc');
+                const emergencyWarning = document.getElementById('emergency-warning');
+                const hospitalsList = document.getElementById('hospitals-list');
+                const tipsList = document.getElementById('tips-list');
+                const generalInquiries = document.getElementById('general-inquiries');
+                const emailContact = document.getElementById('email-contact');
+                const operatingHours = document.getElementById('operating-hours');
+                
+                // Update header info
+                if (emergencyTitle) {
+                    const title = xmlDoc.querySelector('emergency_header title');
+                    if (title) emergencyTitle.textContent = title.textContent;
+                }
+                
+                if (emergencyDescription) {
+                    const description = xmlDoc.querySelector('emergency_header description');
+                    if (description) emergencyDescription.textContent = description.textContent;
+                }
+                
+                // Update main emergency contact
+                if (emergencyNumber) {
+                    const number = xmlDoc.querySelector('main_emergency_contact number');
+                    if (number) emergencyNumber.textContent = number.textContent;
+                }
+                
+                if (emergencyDesc) {
+                    const desc = xmlDoc.querySelector('main_emergency_contact description');
+                    if (desc) emergencyDesc.textContent = desc.textContent;
+                }
+                
+                // Update warning
+                if (emergencyWarning) {
+                    const message = xmlDoc.querySelector('warning message');
+                    if (message) emergencyWarning.textContent = message.textContent;
+                }
+                
+                // Update hospitals list
+                if (hospitalsList) {
+                    const hospitals = xmlDoc.querySelectorAll('nearest_hospitals hospital');
+                    hospitalsList.innerHTML = '';
+                    
+                    hospitals.forEach(hospital => {
+                        const name = hospital.querySelector('name');
+                        const contact = hospital.querySelector('contact');
+                        
+                        if (name && contact) {
+                            const li = document.createElement('li');
+                            li.innerHTML = `<strong>${name.textContent}</strong> <span>${contact.textContent}</span>`;
+                            hospitalsList.appendChild(li);
+                        }
+                    });
+                }
+                
+                // Update tips list
+                if (tipsList) {
+                    const tips = xmlDoc.querySelectorAll('preparedness_tips tip');
+                    tipsList.innerHTML = '';
+                    
+                    tips.forEach(tip => {
+                        const li = document.createElement('li');
+                        li.textContent = tip.textContent;
+                        tipsList.appendChild(li);
+                    });
+                }
+                
+                // Update general contact info in footer
+                if (generalInquiries) {
+                    const inquiries = xmlDoc.querySelector('general_contact inquiries');
+                    if (inquiries) generalInquiries.textContent = `General Inquiries: ${inquiries.textContent}`;
+                }
+                
+                if (emailContact) {
+                    const email = xmlDoc.querySelector('general_contact email');
+                    if (email) emailContact.textContent = `Email: ${email.textContent}`;
+                }
+                
+                if (operatingHours) {
+                    const hours = xmlDoc.querySelector('general_contact hours');
+                    if (hours) operatingHours.textContent = hours.textContent;
+                }
+                
+            } catch (error) {
+                console.error('Error loading emergency data:', error);
+                
+                // Fallback content if XML loading fails
+                const fallbackElements = {
+                    'emergency-title': 'Emergency Contact',
+                    'emergency-description': 'For life-threatening emergencies, proceed immediately to the nearest hospital.',
+                    'emergency-number': '(032) 1345-6789',
+                    'emergency-desc': 'Call this number for health center emergencies during and after operating hours.',
+                    'emergency-warning': 'For life-threatening emergencies, call 911 or proceed immediately to the nearest hospital.',
+                    'general-inquiries': 'General Inquiries: (032) 123-4567',
+                    'email-contact': 'Email: healthcenter@paknaan.gov.ph',
+                    'operating-hours': 'Open: Mon-Fri 8AM-5PM | Sat 8AM-12PM'
+                };
+                
+                Object.entries(fallbackElements).forEach(([id, text]) => {
+                    const element = document.getElementById(id);
+                    if (element) element.textContent = text;
+                });
+                
+                // Update hospitals list
+                const hospitalsList = document.getElementById('hospitals-list');
+                if (hospitalsList) {
+                    hospitalsList.innerHTML = `
+                        <li><strong>Mandaue City Hospital</strong> <span>(032) 345-1234</span></li>
+                        <li><strong>Vicente Sotto Memorial Medical Center</strong> <span>(032) 253-9891</span></li>
+                        <li><strong>Chong Hua Hospital</strong> <span>(032) 255-8000</span></li>
+                        <li><strong>Perpetual Succour Hospital</strong> <span>(032) 255-5555</span></li>
+                        <li><strong>Cebu Doctors' University Hospital</strong> <span>(032) 255-5555</span></li>
+                        <li><strong>ARC Hospital</strong> <span>(032) 346-8888</span></li>
+                    `;
+                }
+                
+                // Update tips list
+                const tipsList = document.getElementById('tips-list');
+                if (tipsList) {
+                    tipsList.innerHTML = `
+                        <li>Keep emergency numbers saved in your phone</li>
+                        <li>Know the fastest route to the nearest hospital</li>
+                        <li>Have your barangay health card and valid ID ready</li>
+                        <li>Keep a list of current medications and allergies</li>
+                        <li>For non-life-threatening issues, visit during regular hours</li>
+                    `;
+                }
+            }
+        }
+        
+        // Load data when the page loads
+        document.addEventListener('DOMContentLoaded', loadEmergencyData);
+    </script>
+</body>
+</html>

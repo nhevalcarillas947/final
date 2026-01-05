@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<location_info>
+    <page_header>
+        <title>Our Location</title>
+        <subtitle>Find our health center easily. We're conveniently located in Barangay Paknaan, Mandaue City.</subtitle>
+    </page_header>
+    
+    <address>
+        <full_address>Plaridel Street, Barangay Paknaan, Mandaue City, Cebu 6014, Philippines</full_address>
+        <landmark>Near Paknaan Elementary School and Barangay Hall</landmark>
+        <coordinates>10.3568° N, 123.9391° E</coordinates>
+    </address>
+    
+    <map_info>
+        <name>Barangay Paknaan Health Center</name>
+        <address>Plaridel St., Paknaan, Mandaue City</address>
+    </map_info>
+    
+    <directions>
+        <by_transport type="jeepney">
+            <title>By Jeepney</title>
+            <instructions>Ride a jeepney with "Paknaan" or "Mandaue-Mactan" route. Get off at Paknaan Elementary School.</instructions>
+        </by_transport>
+        <by_transport type="taxi">
+            <title>By Taxi/Grab</title>
+            <instructions>Tell the driver "Barangay Paknaan Health Center, near Paknaan Elementary School"</instructions>
+        </by_transport>
+        <by_transport type="private_vehicle">
+            <title>By Private Vehicle</title>
+            <instructions>Parking is available in front of the health center. Ample space for motorcycles and bicycles.</instructions>
+        </by_transport>
+        <by_transport type="puv">
+            <title>By Public Utility Vehicle (PUV)</title>
+            <instructions>Available routes from Mandaue City proper and Lapu-Lapu City.</instructions>
+        </by_transport>
+    </directions>
+    
+    <additional_info>
+        <info_item type="accessibility">
+            <title>Accessibility</title>
+            <description>The health center is wheelchair accessible with ramps at the entrance.</description>
+        </info_item>
+        <info_item type="parking">
+            <title>Parking</title>
+            <description>Free parking is available for patients and visitors.</description>
+        </info_item>
+        <info_item type="public_transport">
+            <title>Public Transport</title>
+            <description>Jeepneys pass by every 10-15 minutes during operating hours.</description>
+        </info_item>
+        <info_item type="walking_distance">
+            <title>Walking Distance</title>
+            <description>From Paknaan Elementary School: 2-minute walk. From Barangay Hall: 3-minute walk.</description>
+        </info_item>
+    </additional_info>
+    
+    <contact_info>
+        <inquiries>(032) 123-4567</inquiries>
+        <email>healthcenter@paknaan.gov.ph</email>
+        <hours>Open: Mon-Fri 8AM-5PM | Sat 8AM-12PM</hours>
+    </contact_info>
+</location_info>

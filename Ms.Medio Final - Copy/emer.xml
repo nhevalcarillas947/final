@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<emergency_contacts>
+    <emergency_header>
+        <title>In Case of Emergency</title>
+        <description>For life-threatening emergencies, proceed immediately to the nearest hospital.</description>
+    </emergency_header>
+    
+    <main_emergency_contact>
+        <number>(032) 1345-6789</number>
+        <description>Call this number for health center emergencies during and after operating hours.</description>
+    </main_emergency_contact>
+    
+    <warning>
+        <message>For life-threatening emergencies, call 911 or proceed immediately to the nearest hospital.</message>
+    </warning>
+    
+    <nearest_hospitals>
+        <hospital>
+            <name>Mandaue City Hospital</name>
+            <contact>(032) 345-1234</contact>
+        </hospital>
+        <hospital>
+            <name>Vicente Sotto Memorial Medical Center</name>
+            <contact>(032) 253-9891</contact>
+        </hospital>
+        <hospital>
+            <name>Chong Hua Hospital</name>
+            <contact>(032) 255-8000</contact>
+        </hospital>
+        <hospital>
+            <name>Perpetual Succour Hospital</name>
+            <contact>(032) 255-5555</contact>
+        </hospital>
+        <hospital>
+            <name>Cebu Doctors' University Hospital</name>
+            <contact>(032) 255-5555</contact>
+        </hospital>
+        <hospital>
+            <name>ARC Hospital</name>
+            <contact>(032) 346-8888</contact>
+        </hospital>
+    </nearest_hospitals>
+    
+    <preparedness_tips>
+        <tip>Keep emergency numbers saved in your phone</tip>
+        <tip>Know the fastest route to the nearest hospital</tip>
+        <tip>Have your barangay health card and valid ID ready</tip>
+        <tip>Keep a list of current medications and allergies</tip>
+        <tip>For non-life-threatening issues, visit during regular hours</tip>
+    </preparedness_tips>
+    
+    <general_contact>
+        <inquiries>(032) 123-4567</inquiries>
+        <email>healthcenter@paknaan.gov.ph</email>
+        <hours>Open: Mon-Fri 8AM-5PM | Sat 8AM-12PM</hours>
+    </general_contact>
+</emergency_contacts>
